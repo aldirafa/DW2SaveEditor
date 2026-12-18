@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+# Real memory cards for the round-trip test; personal saves, not committed
+tests/fixtures/*
+!tests/fixtures/.gitkeep
+
+.fake
+# Memory cards and backups (personal saves)
+*.mcd
+*.mcr
+*.srm
+*.bak
+dist/

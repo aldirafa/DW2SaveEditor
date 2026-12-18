@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DW2SaveEditor.Core/DW2SaveEditor.Core.fsproj" />
+    <Project Path="src/DW2SaveEditor/DW2SaveEditor.fsproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DW2SaveEditor.Core.Tests/DW2SaveEditor.Core.Tests.fsproj" />
+  </Folder>
+</Solution>

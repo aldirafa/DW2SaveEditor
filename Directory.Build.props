@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- PSXMCL 0.3.0 needs FSharp.Core >= 11.0.101; pin it for every project to avoid NU1605. -->
+    <PackageReference Include="FSharp.Core" Version="11.0.101" />
+  </ItemGroup>
+</Project>
