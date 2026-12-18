@@ -109,6 +109,8 @@ type MainWindow(startupPath: string option) as this =
 
     do
         base.Title <- "DW2 Save Editor"
+        // Taskbar / window icon on Windows and Linux; macOS takes the bundle's .icns.
+        base.Icon <- WindowIcon(Platform.AssetLoader.Open(System.Uri "avares://DW2SaveEditor/Assets/AppIcon.png"))
         base.Width <- 1240.0
         base.Height <- 820.0
         base.MinWidth <- 980.0

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">DW2 Save Editor</title>
+  <desc id="desc">A save editor for Digimon World 2 (PlayStation, USA). A memory card with 15 blocks; the two blocks of the Digimon World 2 save open up into the save's layout: header, three slots and the checksum.</desc>
+
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#3DDBB4" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="1050" cy="40" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2FC9A2" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2FC9A2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="funnel" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3DDBB4" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#3DDBB4" stop-opacity="0.06"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="420" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="420" fill="#071114"/>
+    <rect width="1200" height="420" fill="url(#grid)"/>
+    <rect width="1200" height="420" fill="url(#glow)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="24" fill="none" stroke="#1C3A40"/>
+
+  <!-- Title block -->
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif">
+    <text x="64" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="2" fill="#3DDBB4">PS1 · DIGIMON WORLD 2 · SLUS-01193</text>
+
+    <rect x="64" y="106" width="72" height="72" rx="18" fill="#3DDBB4" fill-opacity="0.14" stroke="#3DDBB4" stroke-opacity="0.35"/>
+    <path transform="translate(76 118) scale(2)" fill="#3DDBB4" d="M12 2C8.1 2 5 8.2 5 13.2 5 17.5 8.1 21 12 21s7-3.5 7-7.8C19 8.2 15.9 2 12 2zm-3 9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+    <text x="158" y="164" font-size="60" font-weight="700" fill="#E8F5F2">DW2 Save Editor</text>
+
+    <text x="64" y="236" font-size="26" fill="#A9C4BE">Edit your Digimon, items, Digi-Beetle and</text>
+    <text x="64" y="272" font-size="26" fill="#A9C4BE">story flags, straight on the memory card.</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+      <rect x="64" y="310" width="92" height="38" rx="19" fill="#3DDBB4" fill-opacity="0.12" stroke="#3DDBB4" stroke-opacity="0.5"/>
+      <text x="110" y="335" text-anchor="middle" fill="#3DDBB4">macOS</text>
+      <rect x="168" y="310" width="112" height="38" rx="19" fill="#3DDBB4" fill-opacity="0.12" stroke="#3DDBB4" stroke-opacity="0.5"/>
+      <text x="224" y="335" text-anchor="middle" fill="#3DDBB4">Windows</text>
+      <rect x="292" y="310" width="92" height="38" rx="19" fill="#3DDBB4" fill-opacity="0.12" stroke="#3DDBB4" stroke-opacity="0.5"/>
+      <text x="338" y="335" text-anchor="middle" fill="#3DDBB4">Linux</text>
+      <text x="404" y="335" fill="#6F8F89">F# · Avalonia · GPL-3.0</text>
+    </g>
+  </g>
+
+  <!-- Memory card: 15 blocks, the DW2 save uses two of them -->
+  <g id="memory-card" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="700" y="58" font-size="16" letter-spacing="1.5" fill="#6F8F89">MEMORY CARD</text>
+    <rect x="700" y="72" width="176" height="296" rx="14" fill="#0B1B1F" stroke="#2A4A50" stroke-width="2"/>
+
+    <g font-size="16" text-anchor="middle">
+      <!-- row 1: another game's save, then the DW2 save (blocks 2–3) -->
+      <rect x="708" y="80" width="48" height="48" rx="8" fill="#F5B54A" fill-opacity="0.16" stroke="#F5B54A" stroke-opacity="0.5"/>
+      <text x="732" y="110" fill="#F5B54A">1</text>
+      <rect x="764" y="80" width="48" height="48" rx="8" fill="#3DDBB4" stroke="#3DDBB4"/>
+      <text x="788" y="110" fill="#071114" font-weight="700">2</text>
+      <rect x="820" y="80" width="48" height="48" rx="8" fill="#3DDBB4" stroke="#3DDBB4"/>
+      <text x="844" y="110" fill="#071114" font-weight="700">3</text>
+
+      <g fill="#13292F" stroke="#1E3D43">
+        <rect x="708" y="136" width="48" height="48" rx="8"/><rect x="764" y="136" width="48" height="48" rx="8"/><rect x="820" y="136" width="48" height="48" rx="8"/>
+        <rect x="708" y="192" width="48" height="48" rx="8"/><rect x="764" y="192" width="48" height="48" rx="8"/><rect x="820" y="192" width="48" height="48" rx="8"/>
+        <rect x="708" y="248" width="48" height="48" rx="8"/><rect x="764" y="248" width="48" height="48" rx="8"/><rect x="820" y="248" width="48" height="48" rx="8"/>
+        <rect x="708" y="304" width="48" height="48" rx="8"/><rect x="764" y="304" width="48" height="48" rx="8"/><rect x="820" y="304" width="48" height="48" rx="8"/>
+      </g>
+      <g fill="#3A5157">
+        <text x="732" y="166">4</text><text x="788" y="166">5</text><text x="844" y="166">6</text>
+        <text x="732" y="222">7</text><text x="788" y="222">8</text><text x="844" y="222">9</text>
+        <text x="732" y="278">10</text><text x="788" y="278">11</text><text x="844" y="278">12</text>
+        <text x="732" y="334">13</text><text x="788" y="334">14</text><text x="844" y="334">15</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- The two blocks open up into the 16 KB save image -->
+  <path d="M868 80 L944 72 L944 368 L868 128 Z" fill="url(#funnel)"/>
+  <path d="M868 80 L944 72 M868 128 L944 368" stroke="#3DDBB4" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+
+  <g id="save-layout" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="944" y="58" font-size="16" letter-spacing="1.5" fill="#6F8F89">16 KB SAVE</text>
+
+    <rect x="944" y="72" width="196" height="34" rx="8" fill="#13292F" stroke="#2A4A50"/>
+    <text x="958" y="95" font-size="16" fill="#83A8A0">title+icon</text>
+    <text x="1128" y="95" font-size="16" text-anchor="end" fill="#3A5157">0000</text>
+
+    <rect x="944" y="112" width="196" height="64" rx="8" fill="#3DDBB4" fill-opacity="0.18" stroke="#3DDBB4"/>
+    <text x="958" y="140" font-size="20" font-weight="700" fill="#E8F5F2">Slot 1</text>
+    <text x="958" y="164" font-size="16" fill="#3DDBB4">36 Digimon</text>
+    <text x="1128" y="140" font-size="16" text-anchor="end" fill="#83A8A0">0200</text>
+
+    <rect x="944" y="182" width="196" height="56" rx="8" fill="#13292F" stroke="#2A4A50"/>
+    <text x="958" y="216" font-size="20" fill="#A9C4BE">Slot 2</text>
+    <text x="1128" y="216" font-size="16" text-anchor="end" fill="#3A5157">1258</text>
+
+    <rect x="944" y="244" width="196" height="56" rx="8" fill="#13292F" stroke="#2A4A50"/>
+    <text x="958" y="278" font-size="20" fill="#A9C4BE">Slot 3</text>
+    <text x="1128" y="278" font-size="16" text-anchor="end" fill="#3A5157">22B0</text>
+
+    <rect x="944" y="306" width="196" height="62" rx="8" fill="#F5B54A" fill-opacity="0.12" stroke="#F5B54A" stroke-opacity="0.6"/>
+    <text x="958" y="334" font-size="18" fill="#F5B54A">checksum</text>
+    <text x="958" y="356" font-size="16" fill="#B08A45">fixed on save</text>
+    <text x="1128" y="334" font-size="16" text-anchor="end" fill="#B08A45">3FFE</text>
+  </g>
+</svg>

@@ -3,6 +3,7 @@
 #   scripts/package-mac.sh                  # Apple Silicon (osx-arm64)
 #   RID=osx-x64 scripts/package-mac.sh      # Intel Macs
 #   VERSION=0.2.0 scripts/package-mac.sh
+# Also writes dist/DW2SaveEditor-<version>-<rid>.zip, the file attached to GitHub releases.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -64,4 +65,11 @@ echo "==> Ad-hoc signing"
 codesign --force --deep --sign - "$APP"
 
 rm -rf "$PUBLISH"
-echo "==> Done: $APP ($(du -sh "$APP" | cut -f1))"
+
+echo "==> Zipping"
+# ditto keeps the bundle's symlinks, permissions and signature intact.
+ZIP="$DIST/DW2SaveEditor-$VERSION-$RID.zip"
+rm -f "$ZIP"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+
+echo "==> Done: $APP ($(du -sh "$APP" | cut -f1)), $ZIP ($(du -h "$ZIP" | cut -f1))"
