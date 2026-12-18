@@ -1,0 +1,52 @@
+name: Wiki
+
+# The wiki is written in wiki/ (and its pictures in docs/screenshots/) and published from here,
+# so wiki changes go through the same commits and reviews as the code.
+# One-time setup: open the repository's Wiki tab and save any first page, so the wiki repo exists.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wiki/**'
+      - 'docs/screenshots/**'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+
+      - name: Clone the wiki
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
+
+      - name: Copy pages and pictures
+        run: |
+          rsync -a --delete --exclude .git main/wiki/ wiki/
+          mkdir -p wiki/images
+          cp main/docs/screenshots/* wiki/images/
+
+      - name: Push
+        working-directory: wiki
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki is up to date."
+          else
+            git commit -m "Sync wiki from ${GITHUB_SHA::7}"
+            git push
+          fi

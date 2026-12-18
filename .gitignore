@@ -14,3 +14,6 @@ tests/fixtures/*
 *.srm
 *.bak
 dist/
+
+# macOS Finder metadata
+.DS_Store
